@@ -25,19 +25,17 @@ class WelcomePage extends StatelessWidget {
                   color: AppColors.accent,
                 ),
                 const SizedBox(height: 24),
-                const Text(
+                Text(
                   'Una idea al día',
-                  style: TextStyle(
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
+                  style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                     color: AppColors.primary,
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
+                Text(
                   'Tus ideas, todos los días.\nIncluso sin internet.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 17, color: AppColors.textPrimary),
+                  style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 const SizedBox(height: 50),
                 AppPrimaryButton(
