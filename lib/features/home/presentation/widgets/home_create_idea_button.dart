@@ -5,10 +5,7 @@ import '../../../../core/theme/app_colors.dart';
 class HomeCreateIdeaButton extends StatelessWidget {
   final VoidCallback onPressed;
 
-  const HomeCreateIdeaButton({
-    super.key,
-    required this.onPressed,
-  });
+  const HomeCreateIdeaButton({super.key, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -16,9 +13,7 @@ class HomeCreateIdeaButton extends StatelessWidget {
       onPressed: onPressed,
       backgroundColor: AppColors.primary,
       foregroundColor: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: const Icon(Icons.add, size: 30),
     );
   }

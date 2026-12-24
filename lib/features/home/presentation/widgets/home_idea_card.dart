@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../domain/entities/home_idea.dart';
+import '../../domain/entities/home_idea.dart';
 
 class HomeIdeaCard extends StatelessWidget {
   final HomeIdea idea;

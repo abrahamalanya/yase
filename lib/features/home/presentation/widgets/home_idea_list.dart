@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../domain/entities/home_idea.dart';
+import '../../domain/entities/home_idea.dart';
 import 'home_idea_card.dart';
 
 class HomeIdeaList extends StatelessWidget {

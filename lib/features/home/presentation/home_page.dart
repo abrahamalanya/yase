@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/database/database_instance.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../domain/entities/home_idea.dart';
+import '../domain/entities/home_idea.dart';
 
 import 'widgets/home_header.dart';
 import 'widgets/home_summary_card.dart';
@@ -9,6 +10,9 @@ import 'widgets/home_search_bar.dart';
 import 'widgets/home_idea_list.dart';
 import 'widgets/home_bottom_navigation.dart';
 import 'widgets/home_create_idea_button.dart';
+
+import '../../ideas/presentation/pages/create_idea_page.dart';
+import '../../ideas/data/repositories/idea_repository.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -22,38 +26,12 @@ class _HomePageState extends State<HomePage> {
 
   int _selectedIndex = 0;
 
-  final List<HomeIdea> _ideas = [
-    HomeIdea(
-      title: 'App para regar plantas con recordatorios inteligentes',
-      description: 'Detectar humedad y avisar solo cuando sea necesario.',
-      category: 'Producto',
-      createdAt: DateTime.now().subtract(const Duration(hours: 1)),
-    ),
-    HomeIdea(
-      title: 'Negocio de desayunos saludables para oficinas',
-      description: 'Menú semanal por suscripción, entrega a las 8 am.',
-      category: 'Negocio',
-      createdAt: DateTime.now().subtract(const Duration(hours: 4)),
-    ),
-    HomeIdea(
-      title: 'Club de lectura de 15 minutos en el parque',
-      description: 'Punto de encuentro los sábados, libros cortos.',
-      category: 'Personal',
-      createdAt: DateTime.now().subtract(const Duration(hours: 8)),
-    ),
-    HomeIdea(
-      title: 'Tienda de segunda mano para estudiantes',
-      description: 'Compra, vende y cambia libros y apuntes.',
-      category: 'Producto',
-      createdAt: DateTime.now().subtract(const Duration(days: 1, hours: 2)),
-    ),
-    HomeIdea(
-      title: 'Reto de dibujar un logo por día',
-      description: '30 días para practicar y armar un portafolio.',
-      category: 'Creatividad',
-      createdAt: DateTime.now().subtract(const Duration(days: 1, hours: 5)),
-    ),
-  ];
+  final _ideaRepository = IdeaRepository(appDatabase);
+
+  List<HomeIdea> _ideas = [];
+
+  bool _isLoading = true;
+  String? _loadError;
 
   List<HomeIdea> get _filteredIdeas {
     final query = _searchController.text.toLowerCase().trim();
@@ -65,6 +43,51 @@ class _HomePageState extends State<HomePage> {
           idea.description.toLowerCase().contains(query) ||
           idea.category.toLowerCase().contains(query);
     }).toList();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _loadIdeas();
+  }
+
+  Future<void> _loadIdeas() async {
+    try {
+      final records = await _ideaRepository.getIdeas();
+
+      final ideas = records.map((record) {
+        final content = record.content;
+        final customTitle = record.title?.trim() ?? '';
+
+        final displayTitle = customTitle.isNotEmpty
+            ? customTitle
+            : content.length <= 60
+            ? content
+            : '${content.substring(0, 60).trimRight()}...';
+
+        return HomeIdea(
+          title: displayTitle,
+          description: content,
+          category: record.category,
+          createdAt: record.createdAt,
+        );
+      }).toList();
+
+      if (!mounted) return;
+
+      setState(() {
+        _ideas = ideas;
+        _isLoading = false;
+        _loadError = null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        _isLoading = false;
+        _loadError = e.toString();
+      });
+    }
   }
 
   @override
@@ -137,7 +160,36 @@ class _HomePageState extends State<HomePage> {
                           },
                         ),
                         const SizedBox(height: 22),
-                        HomeIdeaList(ideas: _filteredIdeas),
+                        if (_isLoading)
+                          const Center(
+                            child: Padding(
+                              padding: EdgeInsets.all(30),
+                              child: CircularProgressIndicator(),
+                            ),
+                          )
+                        else if (_loadError != null)
+                          Center(
+                            child: Column(
+                              children: [
+                                const Text('No se pudieron cargar tus ideas.'),
+                                TextButton(
+                                  onPressed: _loadIdeas,
+                                  child: const Text('Reintentar'),
+                                ),
+                              ],
+                            ),
+                          )
+                        else if (_filteredIdeas.isEmpty)
+                          const Center(
+                            child: Padding(
+                              padding: EdgeInsets.all(24),
+                              child: Text(
+                                'Todavía no tienes ideas registradas.',
+                              ),
+                            ),
+                          )
+                        else
+                          HomeIdeaList(ideas: _filteredIdeas),
                       ]),
                     ),
                   ),
@@ -147,15 +199,7 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
       ),
-      floatingActionButton: HomeCreateIdeaButton(
-        onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Próximamente: crear una nueva idea'),
-            ),
-          );
-        },
-      ),
+      floatingActionButton: HomeCreateIdeaButton(onPressed: _openCreateIdea),
       bottomNavigationBar: HomeBottomNavigation(
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) {
@@ -164,6 +208,13 @@ class _HomePageState extends State<HomePage> {
           });
         },
       ),
+    );
+  }
+
+  void _openCreateIdea() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const CreateIdeaPage()),
     );
   }
 }
