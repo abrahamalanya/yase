@@ -1,5 +1,5 @@
-
 import 'package:material_ui/material_ui.dart';
+
 import 'app_colors.dart';
 
 class AppTheme {
@@ -13,38 +13,29 @@ class AppTheme {
 
       textTheme: const TextTheme(
         displayLarge: TextStyle(
-            fontSize: 36,
-            fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
+          fontSize: 36,
+          fontWeight: FontWeight.bold,
+          color: AppColors.textPrimary,
         ),
         headlineLarge: TextStyle(
-            fontSize: 30,
-            fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
+          fontSize: 30,
+          fontWeight: FontWeight.bold,
+          color: AppColors.textPrimary,
         ),
         headlineMedium: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
+          fontSize: 24,
+          fontWeight: FontWeight.w600,
+          color: AppColors.textPrimary,
         ),
         titleLarge: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+          color: AppColors.textPrimary,
         ),
-        bodyLarge: TextStyle(
-            fontSize: 17,
-            color: AppColors.textPrimary,
-        ),
-        bodyMedium: TextStyle(
-            fontSize: 15,
-            color: AppColors.textSecondary,
-        ),
-        labelLarge: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-        ),
-        ),
+        bodyLarge: TextStyle(fontSize: 17, color: AppColors.textPrimary),
+        bodyMedium: TextStyle(fontSize: 15, color: AppColors.textSecondary),
+        labelLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+      ),
 
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primary,
@@ -68,10 +59,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-          ),
+          textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
       ),
     );

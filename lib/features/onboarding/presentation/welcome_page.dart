@@ -19,17 +19,12 @@ class WelcomePage extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(
-                  Icons.lightbulb,
-                  size: 100,
-                  color: AppColors.accent,
-                ),
+                const Icon(Icons.lightbulb, size: 100, color: AppColors.accent),
                 const SizedBox(height: 24),
                 Text(
                   'Una idea al día',
-                  style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                    color: AppColors.primary,
-                  ),
+                  style: Theme.of(context).textTheme.headlineLarge
+                      ?.copyWith(color: AppColors.primary),
                 ),
                 const SizedBox(height: 12),
                 Text(
@@ -38,10 +33,7 @@ class WelcomePage extends StatelessWidget {
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 const SizedBox(height: 50),
-                AppPrimaryButton(
-                  text: 'Comenzar',
-                  onPressed: onCompleted,
-                ),
+                AppPrimaryButton(text: 'Comenzar', onPressed: onCompleted),
               ],
             ),
           ),

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../../core/theme/app_colors.dart';
 
 class AppPrimaryButton extends StatelessWidget {
@@ -19,11 +20,10 @@ class AppPrimaryButton extends StatelessWidget {
       child: FilledButton(
         onPressed: onPressed,
         child: Text(
-                  text,
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: AppColors.surface,
-                  ),
-                ),
+          text,
+          style: Theme.of(context).textTheme.labelLarge
+              ?.copyWith(color: AppColors.surface),
+        ),
       ),
     );
   }
