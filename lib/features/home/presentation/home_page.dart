@@ -12,6 +12,7 @@ import 'widgets/home_bottom_navigation.dart';
 import 'widgets/home_create_idea_button.dart';
 
 import '../../ideas/presentation/pages/create_idea_page.dart';
+import '../../ideas/presentation/pages/idea_detail_page.dart';
 import '../../ideas/data/repositories/idea_repository.dart';
 
 class HomePage extends StatefulWidget {
@@ -66,6 +67,7 @@ class _HomePageState extends State<HomePage> {
             : '${content.substring(0, 60).trimRight()}...';
 
         return HomeIdea(
+          id: record.id,
           title: displayTitle,
           description: content,
           category: record.category,
@@ -87,6 +89,32 @@ class _HomePageState extends State<HomePage> {
         _isLoading = false;
         _loadError = e.toString();
       });
+    }
+  }
+
+  Future<void> _openCreateIdea() async {
+    final result = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => const CreateIdeaPage()),
+    );
+
+    if (!mounted) return;
+
+    if (result == true) {
+      await _loadIdeas();
+    }
+  }
+
+  Future<void> _openIdeaDetail(HomeIdea idea) async {
+    final result = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => IdeaDetailPage(ideaId: idea.id)),
+    );
+
+    if (!mounted) return;
+
+    if (result == true) {
+      await _loadIdeas();
     }
   }
 
@@ -189,7 +217,10 @@ class _HomePageState extends State<HomePage> {
                             ),
                           )
                         else
-                          HomeIdeaList(ideas: _filteredIdeas),
+                          HomeIdeaList(
+                            ideas: _filteredIdeas,
+                            onIdeaTap: _openIdeaDetail,
+                          ),
                       ]),
                     ),
                   ),
@@ -203,18 +234,16 @@ class _HomePageState extends State<HomePage> {
       bottomNavigationBar: HomeBottomNavigation(
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) {
+          if (index == 1) {
+            _openCreateIdea();
+            return;
+          }
+
           setState(() {
             _selectedIndex = index;
           });
         },
       ),
-    );
-  }
-
-  void _openCreateIdea() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const CreateIdeaPage()),
     );
   }
 }

@@ -5,8 +5,9 @@ import 'home_idea_card.dart';
 
 class HomeIdeaList extends StatelessWidget {
   final List<HomeIdea> ideas;
+  final ValueChanged<HomeIdea> onIdeaTap;
 
-  const HomeIdeaList({super.key, required this.ideas});
+  const HomeIdeaList({super.key, required this.ideas, required this.onIdeaTap});
 
   @override
   Widget build(BuildContext context) {
@@ -64,6 +65,10 @@ class HomeIdeaList extends StatelessWidget {
   }
 
   Widget _buildCard(HomeIdea idea) {
-    return HomeIdeaCard(idea: idea);
+    return InkWell(
+      onTap: () => onIdeaTap(idea),
+      borderRadius: BorderRadius.circular(14),
+      child: HomeIdeaCard(idea: idea),
+    );
   }
 }

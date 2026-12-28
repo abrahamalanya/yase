@@ -26,11 +26,43 @@ class IdeaRepository {
         );
   }
 
+  /// Actualiza una idea existente.
+  Future<int> updateIdea({
+    required int id,
+    required String? title,
+    required String content,
+    required String category,
+  }) {
+    return (_database.update(
+      _database.ideas,
+    )..where((idea) => idea.id.equals(id))).write(
+      IdeasCompanion(
+        title: Value(title),
+        content: Value(content),
+        category: Value(category),
+      ),
+    );
+  }
+
+  /// Elimina una idea por su ID.
+  Future<int> deleteIdea(int id) {
+    return (_database.delete(
+      _database.ideas,
+    )..where((idea) => idea.id.equals(id))).go();
+  }
+
   /// Obtiene todas las ideas, desde la más reciente.
   Future<List<Idea>> getIdeas() {
     final query = _database.select(_database.ideas)
       ..orderBy([(idea) => OrderingTerm.desc(idea.createdAt)]);
 
     return query.get();
+  }
+
+  /// Obtiene una idea por su identificador.
+  Future<Idea?> getIdeaById(int id) {
+    return (_database.select(
+      _database.ideas,
+    )..where((idea) => idea.id.equals(id))).getSingleOrNull();
   }
 }
